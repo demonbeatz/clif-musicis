@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>clif.com</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABgAAAAQACAIAAACoEwUVAAD4emNhQlgAAPh6anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANzhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmQzN2YxMTlmLTZjMDQtNDEzMy04NDU4LTY5M2Rm"/>
+
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #ff512f);
+    color: white;
+}
+
+header {
+    padding: 15px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255,81,47,0.7);
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+}
+
+.search-box input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+}
+
+.search-box button {
+    padding: 10px 20px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 20px;
+    background: #ff512f;
+    color: white;
+    cursor: pointer;
+}
+
+.container {
+    padding: 20px;
+}
+
+.song {
+    background: rgba(0,0,0,0.5);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.song button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.upload-box {
+    text-align: center;
+    margin: 20px;
+}
+
+.upload-box input {
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background: rgba(0,0,0,0.4);
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABgAAAAQACAIAAACoEwUVAAD4emNhQlgAAPh6anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANzhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmQzN2YxMTlmLTZjMDQtNDEzMy04NDU4LTY5M2Rm" class="logo-img">
+    🎵 clif.com
+</header>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search songs...">
+    <button onclick="searchSongs()">Search</button>
+</div>
+
+<div class="upload-box">
+    <label>Upload MP3:</label><br>
+    <input type="file" id="upload" accept="audio/mp3">
+    <button onclick="uploadSong()">Upload</button>
+</div>
+
+<div class="container" id="songList"></div>
+
+<footer>© 2026 Clif Music</footer>
+
+<script>
+let songs = [
+    { name: "Sample Song 1", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+    { name: "Sample Song 2", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" }
+];
+
+function displaySongs(list) {
+    const container = document.getElementById("songList");
+    container.innerHTML = "";
+
+    list.forEach((song, index) => {
+        container.innerHTML += `
+        <div class="song">
+            <span>${song.name}</span>
+            <div>
+                <audio controls src="${song.url}"></audio>
+                <a href="${song.url}" download>
+                    <button>Download</button>
+                </a>
+            </div>
+        </div>`;
+    });
+}
+
+function searchSongs() {
+    const query = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = songs.filter(song => song.name.toLowerCase().includes(query));
+    displaySongs(filtered);
+}
+
+function uploadSong() {
+    const fileInput = document.getElementById("upload");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select a file");
+        return;
+    }
+
+    const url = URL.createObjectURL(file);
+    songs.push({ name: file.name, url: url });
+
+    displaySongs(songs);
+    alert("Song uploaded successfully!");
+}
+
+// Initial load
+displaySongs(songs);
+</script>
+
+</body>
+</html>
